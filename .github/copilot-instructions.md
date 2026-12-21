@@ -5,6 +5,11 @@ A personal Windows desktop-automation tool: macros that click UI elements, cut/c
 
 This is a sibling project to `../Macros/test 1` (the JIRA story tool) — unrelated codebase, unrelated purpose. It grew out of `coord_finder.py`, a mouse-position probe that originally lived in that project before this one existed.
 
+## Voice control
+The user triggers macros by voice: Dragon voice commands send `run.py`'s hotkeys.
+- Dragon opens programs natively with "start X" (e.g. "start Outlook"), so don't build a macro that only launches an app.
+- The plan is to move from Dragon to Talon Voice (approved December 2026). That built-in goes away with Dragon, so the migration needs a replacement for it. Check what Talon's config already offers before building one.
+
 ## Architecture
 Three-tier fallback for locating UI elements, in `automation.py`, so macros stay resolution/DPI independent whenever possible:
 1. **UIA element lookup** (`pywinauto`, backend `uia`) — by name/control_type/auto_id. Preferred; survives window resize, moved windows, different screen resolutions.
