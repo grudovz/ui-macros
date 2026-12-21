@@ -29,6 +29,7 @@ Code can't tell.
 | `ctrl+shift+g` | `open_gif_picker` | Open the GIFs tab of the emoji/GIF/sticker picker in the current chat |
 | `ctrl+shift+t` | `open_search` | Open the jump-to-chat search box (Ctrl+G), ready for a name |
 | `ctrl+shift+u` | `teams_message_many` | Start a new chat (Ctrl+N) with the To: field focused, for messaging several people at once |
+| `alt+shift+c` | `teams_search_copilot` | Put the cursor in the search box (Ctrl+E), then open Dragon's Dictation Box (Ctrl+J), ready to dictate a question for Copilot |
 
 ## Outlook
 
@@ -83,10 +84,10 @@ it's already the active window - same as clicking its taskbar icon.
 | `macros/browser_paste.py` | `open_url(url)` - shared building block, not a macro: focus Chrome, open a new tab, paste the URL, press Enter. Used by `open_alp_ops`, `open_playground` |
 | `macros/chrome_playground.py` | `open_playground` - open the central-access-gateway playground in a new tab and log in (needs `PLAYGROUND_USERNAME`/`PLAYGROUND_PASSWORD` env vars). Unbound since 2026-11-11, when its `ctrl+shift+p` went to `open_teams_agent_browser`; kept in case it's wanted again |
 
-## Free 2-modifier slots (as of 2026-11-11)
+## Free 2-modifier slots (as of 2026-12-21)
 
 - `ctrl+shift`: `b`, `q`, `s`, digit `0`
-- `alt+shift`: everything except `d`, `3`, `w` (AHK-owned) and `e`, `h`, `q`, `r`, `s` (used above)
+- `alt+shift`: everything except `d`, `3`, `w` (AHK-owned) and `c`, `e`, `h`, `q`, `r`, `s` (used above)
 
 Also check the user's separate AutoHotkey script (`default.ahk`) before
 assigning a new combo - it claims some letter/digit combos of its own,

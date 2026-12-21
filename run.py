@@ -43,6 +43,7 @@ from macros.teams_gif import open_gif_picker
 from macros.teams_message import open_search
 from macros.teams_message_many import teams_message_many
 from macros.teams_scroll import refresh_chats
+from macros.teams_search_copilot import teams_search_copilot
 from macros.agent_chat import agent_chat, agent_scroll, agent_scroll_other, agent_text_raw
 from macros.window_focus import (
     minimize_active,
@@ -110,6 +111,9 @@ HOTKEYS = {
     "alt+shift+r": agent_scroll_browser,
     # "h" for here - the area around the mouse.
     "alt+shift+h": snip_around_mouse,
+    # "c" for Copilot. Only ctrl+shift+c is off-limits (synthetic ctrl+c -
+    # see the comment above HOTKEYS' ctrl+shift entries).
+    "alt+shift+c": teams_search_copilot,
     # Not "1"/"2"/"3": Windows itself reserves ctrl+shift+<digit> for jumping
     # directly to the Nth installed keyboard layout (confirmed via a live
     # RegisterHotKey probe - this machine has 3 layouts installed, en-US x2 +

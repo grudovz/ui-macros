@@ -298,8 +298,9 @@ def send_hotkey_raw(*keys):
     Win+Shift+S didn't open the snipping overlay from send_hotkey (pyautogui's
     keybd_event sends scan code 0 and the generic VK_SHIFT), but did from
     this. Win+D and Win+<digit> do work from send_hotkey (show_desktop,
-    toggle_outlook). Supports single letters/digits plus "win", "shift",
-    "ctrl", "alt" and "esc"."""
+    toggle_outlook). Teams' Ctrl+E and Dragon's Ctrl+J also need this
+    (teams_search_copilot, 2026-12-21). Supports single letters/digits plus
+    "win", "shift", "ctrl", "alt" and "esc"."""
     downs = [_key_input(key, up=False) for key in keys]
     ups = [_key_input(key, up=True) for key in reversed(keys)]
     _send_input(*downs, *ups)
