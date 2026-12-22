@@ -27,6 +27,7 @@ import pythoncom
 
 from macros.agent_chat_select import agent_chat_select
 from macros.agent_files import agent_files
+from macros.bistro_portal import bistro_copy_link
 from macros.chrome_agent_browser import (
     agent_scroll_browser,
     open_agent_browser,
@@ -114,6 +115,8 @@ HOTKEYS = {
     # "c" for Copilot. Only ctrl+shift+c is off-limits (synthetic ctrl+c -
     # see the comment above HOTKEYS' ctrl+shift entries).
     "alt+shift+c": teams_search_copilot,
+    # "b" for Bistro.
+    "alt+shift+b": bistro_copy_link,
     # Not "1"/"2"/"3": Windows itself reserves ctrl+shift+<digit> for jumping
     # directly to the Nth installed keyboard layout (confirmed via a live
     # RegisterHotKey probe - this machine has 3 layouts installed, en-US x2 +

@@ -41,6 +41,15 @@ the Calendar - they find the window by "Calendar" in its title.
 | `alt+shift+q` | `outlook_next_week` | Show next week in the calendar |
 | `alt+shift+s` | `outlook_previous_week` | Show previous week in the calendar |
 
+## Bistro Portal
+
+`bistro_copy_link` needs Bistro Portal to be showing the Bistro Connect offer
+page (ServiceCenter tab, Angebote) - the one with the Link kopieren button.
+
+| Hotkey | Macro | What it does |
+|---|---|---|
+| `alt+shift+b` | `bistro_copy_link` | Copy an offer link: open the Link kopieren form, type "test" as Nachname, choose Zhey Grudov as Reiseberater, click Jetzt Link kopieren |
+
 ## Chrome
 
 | Hotkey | Macro | What it does |
@@ -87,7 +96,7 @@ it's already the active window - same as clicking its taskbar icon.
 ## Free 2-modifier slots (as of 2026-12-21)
 
 - `ctrl+shift`: `b`, `q`, `s`, digit `0`
-- `alt+shift`: everything except `d`, `3`, `w` (AHK-owned) and `c`, `e`, `h`, `q`, `r`, `s` (used above)
+- `alt+shift`: everything except `d`, `3`, `w` (AHK-owned) and `b`, `c`, `e`, `h`, `q`, `r`, `s` (used above)
 
 Also check the user's separate AutoHotkey script (`default.ahk`) before
 assigning a new combo - it claims some letter/digit combos of its own,

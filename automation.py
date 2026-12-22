@@ -14,8 +14,12 @@ from ctypes import wintypes
 
 import pyautogui
 import pyperclip
+from comtypes import COMError
 from pywinauto import Desktop
+from pywinauto.controls.uiawrapper import UIAWrapper
 from pywinauto.findwindows import ElementAmbiguousError, ElementNotFoundError
+from pywinauto.uia_defines import IUIA
+from pywinauto.uia_element_info import UIAElementInfo
 
 pyautogui.FAILSAFE = True
 
@@ -195,6 +199,72 @@ def click_element(window, criteria, image=None, coords=None, timeout=3, offset=N
         return
 
     raise RuntimeError(f"Could not locate element {criteria!r} by UIA, image, or coordinates")
+
+
+# UI Automation property IDs for find_native's criteria keys.
+_UIA_PROPERTY_IDS = {"name": 30005, "control_type": 30003, "auto_id": 30011}
+
+
+def _native_condition(criteria):
+    uia = IUIA()
+    conditions = []
+    for key, value in criteria.items():
+        if key == "control_type":
+            value = uia.known_control_types[value]
+        conditions.append(uia.iuia.CreatePropertyCondition(_UIA_PROPERTY_IDS[key], value))
+    condition = conditions[0]
+    for other in conditions[1:]:
+        condition = uia.iuia.CreateAndCondition(condition, other)
+    return condition
+
+
+def find_native(window, criteria, timeout=3):
+    """Faster find_element for big UIA trees: returns the first descendant of
+    `window` matching `criteria` once it's enabled and visible, or None after
+    `timeout` seconds (0 = look once).
+
+    criteria: a dict of "name" (the exact UIA Name - unlike pywinauto's
+    title, which for an Edit compares the typed text), "control_type" and
+    "auto_id", or a list of such dicts applied as nested scopes, like
+    find_element_chain.
+
+    Windows' own UIA FindFirst does the matching, in one call per poll.
+    find_element goes through pywinauto, which copies every element into
+    Python to filter it there, and its wait() repeats that search for each
+    condition it checks and once more to return the element - about 4
+    searches, plus a 5th for click_input. Confirmed live (2026-12-21) on
+    Bistro Portal's ~240-element page: ~0.8s per pywinauto search, ~4s per
+    click_element, vs 0.06s for a FindFirst that finds its element (0.64s
+    when it doesn't). Unlike pywinauto, it doesn't check that the match is
+    unique - it takes the first one in tree order."""
+    chain = criteria if isinstance(criteria, list) else [criteria]
+    conditions = [_native_condition(c) for c in chain]
+    scope = IUIA().tree_scope["descendants"]
+    root = window.element_info.element
+    deadline = time.time() + timeout
+    while True:
+        try:
+            element = root
+            for condition in conditions:
+                element = element.FindFirst(scope, condition)
+                if not element:
+                    break
+            if element and element.CurrentIsEnabled and not element.CurrentIsOffscreen:
+                return UIAWrapper(UIAElementInfo(element))
+        except COMError:
+            pass  # the element went away mid-check; look again
+        if time.time() >= deadline:
+            return None
+        time.sleep(0.1)
+
+
+def click_native(window, criteria, timeout=3):
+    """click_element via find_native - UIA lookup only, no image/coordinate
+    fallbacks. Raises RuntimeError if the element isn't found in time."""
+    element = find_native(window, criteria, timeout=timeout)
+    if element is None:
+        raise RuntimeError(f"Could not locate element {criteria!r}")
+    element.click_input()
 
 
 def cut_selected_text(settle=0.15):
