@@ -9,6 +9,7 @@ This is a sibling project to `../Macros/test 1` (the JIRA story tool) — unrela
 The user triggers macros by voice: Dragon voice commands send `run.py`'s hotkeys.
 - Dragon opens programs natively with "start X" (e.g. "start Outlook"), so don't build a macro that only launches an app.
 - The plan is to move from Dragon to Talon Voice (approved December 2026). That built-in goes away with Dragon, so the migration needs a replacement for it. Check what Talon's config already offers before building one.
+- Talon's config is a separate project. Its commands trigger macros by sending the same hotkeys as Dragon, so macros stay hotkey-triggered: don't add a Talon-specific way to call them (imports, command-line entry points). Talon starting Python itself would mean hidden background processes (see Endpoint security below).
 
 ## Architecture
 Three-tier fallback for locating UI elements, in `automation.py`, so macros stay resolution/DPI independent whenever possible:
